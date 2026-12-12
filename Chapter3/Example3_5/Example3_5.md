@@ -20,6 +20,7 @@ B_aperture = sinc( aperture * (s1 - s2) );
 fenzi = sin( pi * aperture * ( sind(theta) - sind(theta_observe) ) );
 fenmu = M .* sin( pi * aperture ./ M * ( sind(theta) - sind(theta_observe) ) );
 B = fenzi ./ fenmu;
+B = min(B, 1);
 
 
 figure(1)
@@ -62,6 +63,7 @@ B_aperture = sinc( aperture * (s1 - s2) );
 fenzi = sin( pi * aperture * ( sind(theta) - sind(theta_observe) ) );
 fenmu = M .* sin( pi * aperture ./ M * ( sind(theta) - sind(theta_observe) ) );
 B = fenzi ./ fenmu;
+B = min(B, 1);
 
 
 figure(2)

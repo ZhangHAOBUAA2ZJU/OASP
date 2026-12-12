@@ -4,7 +4,7 @@ clc; clear; close all
 
 aperture = 5;                  % 连续线阵长度与波长的比值
 theta = -180:0.1:180;          % 观测角度，行向量
-theta_observe = [0, 30, 60, 90];  % 波束观察方向
+theta_observe = [0 30 60 90];  % 波束观察方向
 
 
 s1 = sind(theta);              % 1 × N
@@ -23,6 +23,7 @@ for k = 1:length(theta_observe)
     subplot(2,2,k)
     polarplot(deg2rad(theta), dB(k,:));
     rlim([-40, 0]);
+    rticks([-30 -20 -10 0])
     ax = gca;
     ax.ThetaZeroLocation = "top";
     ax.ThetaDir = "clockwise";

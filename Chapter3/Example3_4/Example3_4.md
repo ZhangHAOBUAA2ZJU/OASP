@@ -13,14 +13,17 @@ theta = -180:0.1:180;
 fenzi = sin(pi * M * d *sind(theta) / lambda);
 fenmu = M * sin(pi * d *sind(theta) / lambda);
 B = fenzi ./ fenmu;
+B_abs = abs(B);
+B_abs = min(B_abs, 1);
 
 
-dB = db(abs(B));
+dB = db(B_abs);
 dB(dB < -40) = -40;   % 底限截断
 
 
 polarplot(deg2rad(theta), dB);
-rlim([-40, 0]);
+rlim([-40, 0])
+rticks([-30 -20 -10 0])
 ax = gca;
 ax.ThetaZeroLocation = "top";
 ax.ThetaDir = "clockwise";
