@@ -1,7 +1,7 @@
 clc; clear; close all
 
 M = 10;
-ratio = [1/2 1 3/2 2].'; % lambda / d
+d_lambda = [1/2 1 3/2 2].'; % d / lambda
 theta_observe = [0 30 90];
 
 u_o = sind(theta_observe);
@@ -11,8 +11,8 @@ figure('Position', [100, 100, 500, 700]); %[output:19eeb46d]
 tiledlayout("vertical"); %[output:19eeb46d]
 
 for ii = 1:length(u_o)
-    fenzi = sin(pi * M * ratio * (u - u_o(ii)));
-    fenmu = M * sin(pi * ratio * (u - u_o(ii)));
+    fenzi = sin(pi * M * d_lambda * (u - u_o(ii)));
+    fenmu = M * sin(pi * d_lambda * (u - u_o(ii)));
     B = fenzi ./ fenmu;
     B_abs = abs(B);
     B_abs = min(B_abs, 1);
@@ -40,18 +40,18 @@ legend('$d = \lambda / 2$', ...... %[output:19eeb46d]
     'Orientation','horizontal') %[output:19eeb46d]
 legend('boxoff') %[output:19eeb46d]
 uMinusu_o = -2:0.001:2;
-fenzi = sin(pi * M * ratio * uMinusu_o);
-fenmu = M * sin(pi * ratio * uMinusu_o);
+fenzi = sin(pi * M * d_lambda * uMinusu_o);
+fenmu = M * sin(pi * d_lambda * uMinusu_o);
 Bu = fenzi ./ fenmu;
 Bu_abs = abs(Bu);
 Bu_abs = min(Bu_abs, 1);
 
 figure('Position', [100, 100, 500, 800]); %[output:4f89f7db]
 tiledlayout("vertical"); %[output:4f89f7db]
-axs = gobjects(length(ratio),1);
+axs = gobjects(length(d_lambda),1);
 title_strs = {'$d = \lambda / 2$','$d = \lambda$','$d = 3 \lambda / 2$','$d = 2 \lambda$'};
 
-for ii = 1:length(ratio)
+for ii = 1:length(d_lambda)
     axs(ii) = nexttile; %[output:4f89f7db]
     plot(uMinusu_o, db(Bu_abs(ii,:)));
     

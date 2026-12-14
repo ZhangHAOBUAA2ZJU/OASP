@@ -24,6 +24,7 @@ for k = 1:length(theta_observe)
     polarplot(deg2rad(theta), dB(k,:));
     rlim([-40, 0]);
     rticks([-30 -20 -10 0])
+    thetaticklabels([0 30 60 90 120 150 180 -150 -120 -90 -60 -30]);
     ax = gca;
     ax.ThetaZeroLocation = "top";
     ax.ThetaDir = "clockwise";

@@ -13,7 +13,6 @@ figure(1);
 polarplot(phi,abs(B));
 rticks([0.5 1]);
 thetalim([0 180]);
-thetaticks([0 30 60 90 120 150])
 ax = gca;
 ax.ThetaZeroLocation = "top";   % 零度在上方
 ax.ThetaDir = "clockwise";      % 角度顺时针增长

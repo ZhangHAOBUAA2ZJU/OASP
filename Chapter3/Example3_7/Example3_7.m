@@ -1,10 +1,10 @@
 clc; clear; close all
 
 M = 10;
-lambda_d = linspace(0,0.5,50);   % lambda / d
+d_lambda = linspace(0,0.5,50);   % d / lambda
 theta_observe = [0 90];
 theta = linspace(0, 2*pi, 1000);
-[THETA, lAMBDA_D] = meshgrid(theta, lambda_d);
+[THETA, lAMBDA_D] = meshgrid(theta, d_lambda);
 lowerbound = -40;
 
 figure('Position', [100, 100, 600, 1000]); %[output:8f4a21d5]
